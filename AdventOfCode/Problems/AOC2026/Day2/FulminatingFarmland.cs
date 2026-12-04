@@ -55,7 +55,6 @@ internal class FulminatingFarmland : Problem<int, int>
 			}
 			(newProgram[i], newProgram[best]) = (newProgram[best], newProgram[i]);
 			from = newProgram[i];
-			newProgram.Print();
 		}
 		return newProgram;
 	}
