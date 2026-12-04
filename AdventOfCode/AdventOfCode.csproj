@@ -20,6 +20,7 @@
 		</EmbeddedResource>
 	</ItemGroup>
 
+
 	<ItemGroup>
 	  <None Remove="Problems\AOC2025\Day8\shino.txt" />
 	</ItemGroup>
