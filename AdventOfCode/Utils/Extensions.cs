@@ -13,5 +13,8 @@ public static class Extensions
 		return string.Join(delim, data);
 	}
 
-	
+	public static double Sqrt<T>(this T value) where T : INumber<T>
+	{
+		return Math.Sqrt(double.CreateTruncating(value));
+	}
 }
