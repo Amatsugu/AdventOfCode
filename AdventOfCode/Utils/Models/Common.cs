@@ -29,6 +29,11 @@ public record struct Vec2<T>(T X, T Y) where T : INumber<T>
 		return new(value, value);
 	}
 
+	public static implicit operator Vec2<T>((T x, T y) value)
+	{
+		return new(value.x, value.y);
+	}
+
 	public readonly T DistanceSq(Vec2<T> other) => (this - other).MagnitudeSq();
 
 	public readonly T MagnitudeSq()
@@ -52,6 +57,11 @@ public record struct Vec2<T>(T X, T Y) where T : INumber<T>
 	{
 		return $"({X}, {Y})";
 	}
+
+	public readonly (T x, T y) Deconstruct()
+	{
+		return (X, Y);
+	}
 }
 
 public record struct Vec3<T>(T X, T Y, T Z) where T : INumber<T>
@@ -59,6 +69,21 @@ public record struct Vec3<T>(T X, T Y, T Z) where T : INumber<T>
 	public static Vec3<T> Zero => new(T.Zero, T.Zero, T.Zero);
 	public static Vec3<T> One => new(T.One, T.One, T.One);
 	public static Vec3<T> Splat(T v) => new(v, v, v);
+	public readonly Vec3<T> ZYX => new(Z, Y, X);
+	public readonly Vec3<T> YZX => new(Y, Z, X);
+	public readonly Vec3<T> ZXY => new(Z, X, Y);
+
+	//Vec2
+	public readonly Vec2<T> XX => new(X, X);
+	public readonly Vec2<T> XY => new(X, Y);
+	public readonly Vec2<T> XZ => new(X, Z);
+	public readonly Vec2<T> YY => new(Y, Y);
+	public readonly Vec2<T> YX => new(Y, X);
+	public readonly Vec2<T> YZ => new(Y, Z);
+	public readonly Vec2<T> ZZ => new(Z, Z);
+	public readonly Vec2<T> ZX => new(Z, X);
+	public readonly Vec2<T> ZY => new(Z, Y);
+
 	public static Vec3<T> operator +(Vec3<T> left, Vec3<T> right) => new(left.X + right.X, left.Y + right.Y, left.Z + right.Z);
 	public static Vec3<T> operator -(Vec3<T> left, Vec3<T> right) => new(left.X - right.X, left.Y - right.Y, left.Z - right.Z);
 	public static Vec3<T> operator -(Vec3<T> vec) => new(-vec.X, -vec.Y, -vec.Z);
@@ -69,6 +94,12 @@ public record struct Vec3<T>(T X, T Y, T Z) where T : INumber<T>
 	public static implicit operator Vec3<T>(T value)
 	{
 		return new(value, value, value);
+	}
+
+
+	public static implicit operator Vec3<T>((T x, T y, T z) value)
+	{
+		return new(value.x, value.y, value.z);
 	}
 
 	public readonly T DistanceSq(Vec3<T> other) => (this - other).MagnitudeSq();
@@ -91,5 +122,10 @@ public record struct Vec3<T>(T X, T Y, T Z) where T : INumber<T>
 	public override readonly string ToString()
 	{
 		return $"({X}, {Y}, {Z})";
+	}
+
+	public readonly (T x, T y, T z) Deconstruct()
+	{
+		return (X, Y, Z);
 	}
 }

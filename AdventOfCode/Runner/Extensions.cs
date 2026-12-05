@@ -14,6 +14,12 @@ public static class Extensions
 		return values;
 	}
 
+	public static IEnumerable<T> PrintLines<T>(this IEnumerable<T> values)
+	{
+		Console.WriteLine($"[\n{string.Join(",\n", values.Select(v => $"\t{v}"))}\n]");
+		return values;
+	}
+
 	public static T LCM<T>(this IEnumerable<T> values) where T : INumber<T>
 	{
 		var a = values.First();

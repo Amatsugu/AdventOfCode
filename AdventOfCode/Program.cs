@@ -4,5 +4,5 @@ global using AdventOfCode.Utils;
 global using AdventOfCode.Utils.Models;
 
 
-var runner = new AOCRunner();
+var runner = new AOCRunner().WithDay(3);
 runner.RenderInteractiveMenu();
