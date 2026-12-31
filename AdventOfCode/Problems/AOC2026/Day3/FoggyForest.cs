@@ -45,7 +45,8 @@ internal class FoggyForest : Problem<int, int>
 			var row = _data[y];
 			for (var x = 0; x < row.Length; x++)
 			{
-				points.Add((x, y));
+				if (row[x] == '#')
+					points.Add((x, y));
 			}
 		}
 
@@ -55,26 +56,33 @@ internal class FoggyForest : Problem<int, int>
 			{
 				if(p2 == p1)
 					continue;
-				if (DetectAngledSquare(p1, p2))
+				if (DetectAngledSquare(p1, p2, out var corners))
 				{
 					var slope = p1 - p2;
-					if (squares.Any(s => s.Match(p1, slope)))
+					if (squares.Any(s => s.Match(corners)))
 						continue;
-					squares.Add(new AngledSquare(p1, slope));
+					squares.Add(new AngledSquare(corners));
 				}
 			}
 		}
 		Part2 = squares.Count;
 	}
 
-	private bool DetectAngledSquare(Vec2i a, Vec2i b)
+	private bool DetectAngledSquare(Vec2i a, Vec2i b, [NotNullWhen(true)] out FrozenSet<Vec2i>? corners)
 	{
 		var slope = a - b;
-		var c = b + slope.YX;
-		var d = a + slope.YX;
+		var slope2 = slope.Rotate90CW();
+		var c = b + slope2;
+		var d = a + slope2;
+		corners = null;
 		if (!IsInBounds(c) || !IsInBounds(d))
 			return false;
-		return HasTree(c) && HasTree(d);
+		if (HasTree(c) && HasTree(d))
+		{
+			corners = [a, b, c, d];
+			return true;
+		}
+		return false;
 	}
 
 	private bool DetectSquare(Vec2i pos, Vec2i dir, int dist, [NotNullWhen(true)] out FrozenSet<Vec2i>? points)
@@ -111,18 +119,19 @@ internal class FoggyForest : Problem<int, int>
 
 	public override void LoadInput()
 	{
-		_data = ReadInputLines("sample.txt");
+		_data = ReadInputLines("input.txt");
 		_size = new Vec2i(_data[0].Length, _data.Length);
 	}
 }
 
-record AngledSquare(Vec2i Point, Vec2i Slope)
+record AngledSquare(FrozenSet<Vec2i> Points)
 {
-	public bool Match(Vec2i corner, Vec2i slope)
+	public bool Match(FrozenSet<Vec2i> corners)
 	{
-		return Point == corner && Slope == slope;
+		return corners.All(Points.Contains);
 	}
 }
+
 record Square(Vec2i Point, int Size)
 {
 	public bool Match(Vec2i corner, int size)
